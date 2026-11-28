@@ -262,7 +262,7 @@ details.costs .inner { padding: 0 18px 18px; display: flex; flex-direction: colu
     <div class="top-actions">
       <div class="lo-chip" title="Each loan officer gets their own link that fills this in">
         <span class="av" id="loInit">JB</span>
-        <div class="lo-txt"><label for="lo">Choose loan officer</label>
+        <div class="lo-txt"><label for="lo">Your loan officer</label>
         <select id="lo">
           <option value="jb" selected>John Bischof</option>
           <option value="dw">Darrell Whitaker</option>
@@ -606,6 +606,8 @@ document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => { mode =
 document.querySelectorAll("[data-scen]").forEach(b => b.onclick = () => { active = b.dataset.scen; sync(); });
 document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { view = b.dataset.view; if (view === "single") active = "A"; sync(); });
 $("cmpBtn").onclick = () => { view = view === "compare" ? "single" : "compare"; if (view === "single") active = "A"; sync(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+// Each loan officer shares their own link: ?lo=dw opens with Darrell, ?lo=kb with Kristie; no ?lo opens with John.
+{ const pick = new URLSearchParams(location.search).get("lo"); if (pick && LOS[pick.toLowerCase()]) { lo = pick.toLowerCase(); $("lo").value = lo; render(); } }
 $("lo").onchange = e => { lo = e.target.value; render(); };
 $("reset").onclick = () => { S = fresh(); mode = "buy"; active = "A"; view = "single"; $("costs").open = false; sync(); };
 $("barBtn").onclick = () => $("results").scrollIntoView({ behavior: "smooth", block: "start" });
