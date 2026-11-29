@@ -211,6 +211,8 @@ details.costs .inner { padding: 0 18px 18px; display: flex; flex-direction: colu
 .contact { flex-wrap: wrap; }
 .contact .cbtns { margin-left: auto; display: flex; gap: 8px; }
 .contact .btn { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.contact .apply-today { flex: 1 1 100%; min-height: 48px; gap: 6px; font-size: 16px; }
+.contact [hidden] { display: none !important; }
 
 /* Compare */
 .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -403,6 +405,7 @@ details.costs .inner { padding: 0 18px 18px; display: flex; flex-direction: colu
         <span class="av" id="cInit">JB</span>
         <div class="who"><b id="cName">John Bischof</b><span id="cPhone">(423) 505-9811</span></div>
         <div class="cbtns"><button class="btn primary" id="cText">Text</button><a class="btn" id="cCall" href="#">Call</a></div>
+        <a class="btn primary apply-today" id="cApply" href="https://john.hmsloan.com/">Apply today <span aria-hidden="true">&rarr;</span></a>
       </div>
       <p class="disc" style="text-align:center;margin:0">Home Mortgage Solutions, LLC · NMLS #168687<br>31 Mouse Creek Road NW, Cleveland, TN 37312</p>
     </aside>
@@ -578,6 +581,9 @@ function render() {
   $("cText").hidden = !L || !L.sms;
   $("cCall").hidden = !L;
   if (L) $("cCall").href = "tel:" + L.tel;
+  // Apply today goes to the loan officer's own page (Darrell and Kristie use hmsloan.com until their pages launch)
+  $("cApply").href = ({ jb: "https://john.hmsloan.com/" })[lo] || "https://www.hmsloan.com/";
+  $("cApply").hidden = !L;
   document.querySelector(".lo-chip").classList.toggle("unset", !L);
 }
 function sync() { fill(); render(); }
