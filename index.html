@@ -73,6 +73,14 @@ header.top .lo-chip { border-color: #E0DA82 !important; color: #24404C; backgrou
 .back-btn:hover { background: rgba(255,255,255,.2); border-color: #fff; }
 .back-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 520px) { .back-btn .long { display: none; } }
+/* Phones: header wraps to two rows (Back + logo, then loan officer + start over) so nothing runs off screen */
+@media (max-width: 600px) {
+  header.top { flex-wrap: wrap !important; row-gap: 12px; }
+  header.top .logo { margin-left: auto; }
+  header.top .top-actions { flex: 1 1 100%; display: flex; gap: 10px; min-width: 0; }
+  header.top .top-actions .lo-chip { flex: 1 1 auto; min-width: 0; }
+}
+header.top .lo-chip label { color: #5E6E76 !important; }
 .brand { display: flex; flex-direction: column; min-width: 0; }
 .brand b { font-family: var(--f-display); font-size: 20px; letter-spacing: -.01em; }
 .brand span { color: var(--muted); font-size: 13px; }
