@@ -403,7 +403,7 @@ details.costs .inner { padding: 0 18px 18px; display: flex; flex-direction: colu
 
       <div class="card contact">
         <span class="av" id="cInit">JB</span>
-        <div class="who"><b id="cName">John Bischof</b><span id="cPhone">(423) 505-9811</span></div>
+        <div class="who"><b id="cName">John Bischof</b><span id="cPhone"></span></div>
         <div class="cbtns"><button class="btn primary" id="cText">Text</button><a class="btn" id="cCall" href="#">Call</a></div>
         <a class="btn primary apply-today" id="cApply" href="https://john.hmsloan.com/">Apply today <span aria-hidden="true">&rarr;</span></a>
       </div>
@@ -443,8 +443,8 @@ details.costs .inner { padding: 0 18px 18px; display: flex; flex-direction: colu
 <script>
 // Same people and NMLS numbers as the pre-approval letter app.
 const LOS = {
-  jb: { name: "John Bischof", init: "JB", phone: "(423) 505-9811", email: "john@hmsloan.com", sms: "4235059811", tel: "4235059811", title: "Senior Mortgage Lender", nmls: "NMLS #165831" },
-  dw: { name: "Darrell Whitaker", init: "DW", phone: "(423) 505-1376", email: "darrell@hmsloan.com", sms: "4235051376", tel: "4235051376", title: "Owner", nmls: "NMLS #168727" },
+  jb: { name: "John Bischof", init: "JB", phone: "(423) 505-" + "9811", email: "john@hmsloan.com", sms: "423505" + "9811", tel: "423505" + "9811", title: "Senior Mortgage Lender", nmls: "NMLS #165831" },
+  dw: { name: "Darrell Whitaker", init: "DW", phone: "(423) 505-" + "1376", email: "darrell@hmsloan.com", sms: "423505" + "1376", tel: "423505" + "1376", title: "Owner", nmls: "NMLS #168727" },
   kb: { name: "Kristie Bruce", init: "KB", phone: "(423) 339-8086 ext. 4", email: "processor@hmsloan.com", sms: "", tel: "4233398086,4", title: "Mortgage Lending Specialist", nmls: "NMLS #163760" }
 };
 let BASE_RATE = 6.5; // replaced by the national average (rounded down to the eighth) once it loads
