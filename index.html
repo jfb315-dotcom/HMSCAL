@@ -407,7 +407,7 @@ details.costs .inner { padding: 0 18px 18px; display: flex; flex-direction: colu
         <div class="cbtns"><button class="btn primary" id="cText">Text</button><a class="btn" id="cCall" href="#">Call</a></div>
         <a class="btn primary apply-today" id="cApply" href="https://john.hmsloan.com/">Apply today <span aria-hidden="true">&rarr;</span></a>
       </div>
-      <p class="disc" style="text-align:center;margin:0">Home Mortgage Solutions, LLC · NMLS #168687<br>31 Mouse Creek Road NW, Cleveland, TN 37312</p>
+      <p class="disc" style="text-align:center;margin:0">Home Mortgage Solutions, LLC · NMLS 168687<br>31 Mouse Creek Road NW, Cleveland, TN 37312</p>
     </aside>
   </div>
 </div>
@@ -443,9 +443,9 @@ details.costs .inner { padding: 0 18px 18px; display: flex; flex-direction: colu
 <script>
 // Same people and NMLS numbers as the pre-approval letter app.
 const LOS = {
-  jb: { name: "John Bischof", init: "JB", phone: "(423) 505-" + "9811", email: "john@hmsloan.com", sms: "423505" + "9811", tel: "423505" + "9811", title: "Senior Mortgage Lender", nmls: "NMLS #165831" },
-  dw: { name: "Darrell Whitaker", init: "DW", phone: "(423) 505-" + "1376", email: "darrell@hmsloan.com", sms: "423505" + "1376", tel: "423505" + "1376", title: "Owner", nmls: "NMLS #168727" },
-  kb: { name: "Kristie Bruce", init: "KB", phone: "(423) 339-8086 ext. 4", email: "processor@hmsloan.com", sms: "", tel: "4233398086,4", title: "Mortgage Lending Specialist", nmls: "NMLS #163760" }
+  jb: { name: "John Bischof", init: "JB", phone: "(423) 505-" + "9811", email: "john@hmsloan.com", sms: "423505" + "9811", tel: "423505" + "9811", title: "Senior Mortgage Lender", nmls: "NMLS 165831" },
+  dw: { name: "Darrell Whitaker", init: "DW", phone: "(423) 505-" + "1376", email: "darrell@hmsloan.com", sms: "423505" + "1376", tel: "423505" + "1376", title: "Owner", nmls: "NMLS 168727" },
+  kb: { name: "Kristie Bruce", init: "KB", phone: "(423) 339-8086 ext. 4", email: "processor@hmsloan.com", sms: "", tel: "4233398086,4", title: "Mortgage Lending Specialist", nmls: "NMLS 163760" }
 };
 let BASE_RATE = 6.5; // replaced by the national average (rounded down to the eighth) once it loads
 let AVG = null;     // { rate, date } of the latest Freddie Mac 30-year average
@@ -642,7 +642,7 @@ function summary() {
   if (AVG) lines.push(`National average 30-yr fixed: ${AVG.rate.toFixed(2)}% (Freddie Mac, ${AVG.date})`);
   for (const [k, v] of Object.entries(c.parts)) if (v > .5) lines.push(`• ${LABELS[k][0]}: ${money(v)}`);
   if (L) lines.push(`Questions? ${L.name}, ${L.nmls}, ${L.phone}, ${L.email}`);
-  lines.push("Estimate only, not a commitment to lend. Home Mortgage Solutions, LLC · NMLS #168687 · 31 Mouse Creek Road NW, Cleveland, TN 37312 · Equal Housing Opportunity.");
+  lines.push("Estimate only, not a commitment to lend. Home Mortgage Solutions, LLC · NMLS 168687 · 31 Mouse Creek Road NW, Cleveland, TN 37312 · Equal Housing Opportunity.");
   return lines.join("\n");
 }
 async function copyText(btn) {
@@ -682,7 +682,7 @@ function quote() {
     ${AVG ? `<div style="font-size:12px;color:#546E7A;margin:2px 0 10px">National avg 30-yr fixed ${AVG.rate.toFixed(2)}% (Freddie Mac, ${AVG.date})</div>` : `<div style="height:10px"></div>`}
     ${rows}
     ${L ? `<div class="qlo"><span class="av">${L.init}</span><div><b>${L.name}</b> · ${L.title}<br>${L.nmls} · ${L.phone}<br>${L.email}</div></div>` : ""}</div>
-    <div class="qf">Estimate only, not a commitment to lend. Rate, payment and mortgage insurance depend on credit, property and final underwriting. Home Mortgage Solutions, LLC · NMLS #168687 · 31 Mouse Creek Road NW, Cleveland, TN 37312 · Equal Housing Opportunity.</div>`;
+    <div class="qf">Estimate only, not a commitment to lend. Rate, payment and mortgage insurance depend on credit, property and final underwriting. Home Mortgage Solutions, LLC · NMLS 168687 · 31 Mouse Creek Road NW, Cleveland, TN 37312 · Equal Housing Opportunity.</div>`;
 }
 function showCard() { quote(); $("quoteImg").hidden = true; $("quote").hidden = false; $("qNote").textContent = "Share picture makes an image of this card to text or email."; }
 $("share").onclick = () => { showCard(); $("overlay").hidden = false; };

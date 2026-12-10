@@ -1,6 +1,6 @@
 # HMS Mortgage Calculator
 
-Payment calculator for Home Mortgage Solutions, LLC (NMLS #168687), used by our loan officers, realtors and customers. Live at https://jfb315-dotcom.github.io/HMSCAL/.
+Payment calculator for Home Mortgage Solutions, LLC (NMLS 168687), used by our loan officers, realtors and customers. Live at https://jfb315-dotcom.github.io/HMSCAL/.
 
 - `index.html` is the whole app. `email-logo.png` is the logo.
 - **Modes:** Buy, Refi, and What can I afford. Compare two options side by side.
