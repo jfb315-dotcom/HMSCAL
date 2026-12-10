@@ -3,7 +3,7 @@
   "short_name": "HMS Calculator",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "browser",
   "background_color": "#345A6B",
   "theme_color": "#345A6B",
   "icons": [
