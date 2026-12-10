@@ -446,8 +446,8 @@ details.costs .inner { padding: 0 18px 18px; display: flex; flex-direction: colu
 // Same people and NMLS numbers as the pre-approval letter app.
 const LOS = {
   jb: { name: "John Bischof", init: "JB", phone: "(423) 505-" + "9811", email: "john@hmsloan.com", sms: "423505" + "9811", tel: "423505" + "9811", title: "Senior Mortgage Lender", nmls: "NMLS 165831" },
-  dw: { name: "Darrell Whitaker", init: "DW", phone: "(423) 505-" + "1376", email: "darrell@hmsloan.com", sms: "423505" + "1376", tel: "423505" + "1376", title: "Owner", nmls: "NMLS 168727" },
-  kb: { name: "Kristie Bruce", init: "KB", phone: "(423) 339-8086 ext. 4", email: "processor@hmsloan.com", sms: "", tel: "4233398086,4", title: "Mortgage Lending Specialist", nmls: "NMLS 163760" }
+  dw: { name: "Darrell Whitaker", init: "DW", phone: "(423) 505-" + "1376", email: "darrell@hmsloan.com", sms: "423505" + "1376", tel: "423505" + "1376", title: "Owner and Mortgage Specialist", nmls: "NMLS 168727" },
+  kb: { name: "Kristie Bruce", init: "KB", phone: "(423) 339-8086 ext. 4", email: "processor@hmsloan.com", sms: "", tel: "4233398086,4", title: "Mortgage Specialist", nmls: "NMLS 163760" }
 };
 let BASE_RATE = 6.5; // replaced by the national average (rounded down to the eighth) once it loads
 let AVG = null;     // { rate, date } of the latest Freddie Mac 30-year average
@@ -584,7 +584,7 @@ function render() {
   $("cCall").hidden = !L;
   if (L) $("cCall").href = "tel:" + L.tel;
   // Apply today goes to the loan officer's own page (Darrell and Kristie use hmsloan.com until their pages launch)
-  $("cApply").href = ({ jb: "https://john.hmsloan.com/" })[lo] || "https://www.hmsloan.com/";
+  $("cApply").href = ({ jb: "https://john.hmsloan.com/", dw: "https://darrell.hmsloan.com/", kb: "https://kristie.hmsloan.com/" })[lo] || "https://www.hmsloan.com/";
   $("cApply").hidden = !L;
   document.querySelector(".lo-chip").classList.toggle("unset", !L);
 }
@@ -745,8 +745,8 @@ loadNationalAverageRate();
 (function () {
   var HOMES = {
     jb: { url: "https://john.hmsloan.com/", label: " to John's page" },
-    dw: { url: "https://www.hmsloan.com/", label: " to hmsloan.com" },
-    kb: { url: "https://www.hmsloan.com/", label: " to hmsloan.com" }
+    dw: { url: "https://darrell.hmsloan.com/", label: " to Darrell's page" },
+    kb: { url: "https://kristie.hmsloan.com/", label: " to Kristie's page" }
   };
   var pick = (new URLSearchParams(location.search).get("lo") || "").toLowerCase();
   var home = HOMES[pick] || HOMES.jb;
