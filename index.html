@@ -88,7 +88,7 @@ header.top .lo-chip label { color: #5E6E76 !important; }
 .brand span { color: var(--muted); font-size: 13px; }
 .top-actions { margin-left: auto; display: flex; gap: 8px; align-items: center; }
 .lo-chip { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px 4px 4px; font-size: 13px; }
-.lo-chip .av { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 700; font-size: 12px; }
+.lo-chip .av { width: 36px; height: 36px; overflow: hidden; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 700; font-size: 12px; }
 /* Look: Classic (gray hairlines, white raised selection) */
 html[data-look="classic"] body .box, html[data-look="classic"] body .stepper button, html[data-look="classic"] body .lo-chip, html[data-look="classic"] body .icon-btn, html[data-look="classic"] body details.costs { border: 1px solid var(--line); }
 html[data-look="classic"] body .stepper button { color: var(--ink); }
@@ -206,7 +206,7 @@ details.costs .inner { padding: 0 18px 18px; display: flex; flex-direction: colu
 .btn { border-radius: 12px; min-height: 46px; padding: 10px 14px; font-weight: 700; cursor: pointer; border: 1px solid var(--line); background: var(--surface); }
 .btn.primary { grid-column: 1 / -1; background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .contact { display: flex; align-items: center; gap: 12px; }
-.contact .av { width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 700; flex: none; }
+.contact .av { width: 64px; height: 64px; box-shadow: 0 0 0 3px #E0DA82; overflow: hidden; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 700; flex: none; }
 .contact .who { min-width: 0; }
 .contact .who b { display: block; }
 .contact .who span { color: var(--muted); font-size: 13px; user-select: all; }
@@ -262,7 +262,7 @@ details.costs .inner { padding: 0 18px 18px; display: flex; flex-direction: colu
 /* The picture maker (html2canvas) ignores same-width digits, which shifted short amounts left in the saved image. */
 .quote, .quote * { font-variant-numeric: normal; }
 .quote .qlo { display: flex; gap: 10px; align-items: center; background: #F4F1D2; border-radius: 12px; padding: 10px 12px; margin-top: 12px; font-size: 13px; }
-.quote .qlo .av { width: 36px; height: 36px; border-radius: 50%; background: #345A6B; color: #E0DA82; display: grid; place-items: center; font-weight: 700; flex: none; }
+.quote .qlo .av { width: 44px; height: 44px; overflow: hidden; border-radius: 50%; background: #345A6B; color: #E0DA82; display: grid; place-items: center; font-weight: 700; flex: none; }
 .quote .qf { font-size: 10.5px; color: #546E7A; padding: 10px 18px 14px; line-height: 1.4; border-top: 1px solid #E2E8EA; }
 .sheet .bar { display: flex; gap: 10px; }
 .sheet .bar .btn { flex: 1; }
@@ -459,6 +459,8 @@ const fresh = () => ({
   A: { type: "Conventional", price: 400000, downPct: 10, rate: BASE_RATE, term: 30, credit: "760", va: "first", tax: 1400, ins: 1400, hoa: 0, mi: "", refiLoan: 360000, target: 2500, tDown: 25000 },
   B: { type: "FHA", price: 400000, downPct: 3.5, rate: BASE_RATE - .25, term: 30, credit: "720", va: "first", tax: 1400, ins: 1400, hoa: 0, mi: "", refiLoan: 386000, target: 2500, tDown: 14000 }
 });
+/* Loan officer photo in the round badge; falls back to initials if the photo can't load. */
+function avImg(k, L) { return `<img src="photos/${k}.jpg" alt="" onerror="this.replaceWith(document.createTextNode('${L.init}'))" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block">`; }
 let S = fresh(), mode = "buy", active = "A", view = "single", lo = "jb";
 const $ = id => document.getElementById(id);
 const money = n => "$" + Math.round(n).toLocaleString("en-US");
@@ -576,7 +578,7 @@ function render() {
   document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === view));
   document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode));
   const L = LOS[lo];
-  $("loInit").textContent = $("cInit").textContent = L ? L.init : "?";
+  ["loInit", "cInit"].forEach(id => { $(id).innerHTML = L ? avImg(lo, L) : "?"; });
   $("cName").textContent = L ? L.name : "Choose your loan officer";
   $("cPhone").textContent = L ? L.phone + " · " + L.nmls : "Pick who you're working with from the menu at the top.";
   $("avgNote").textContent = AVG ? `Natl avg ${AVG.rate.toFixed(2)}% · ${AVG.date}` : "";
@@ -683,7 +685,7 @@ function quote() {
     <div style="font-size:13px;color:#546E7A">${detail}</div>
     ${AVG ? `<div style="font-size:12px;color:#546E7A;margin:2px 0 10px">National avg 30-yr fixed ${AVG.rate.toFixed(2)}% (Freddie Mac, ${AVG.date})</div>` : `<div style="height:10px"></div>`}
     ${rows}
-    ${L ? `<div class="qlo"><span class="av">${L.init}</span><div><b>${L.name}</b> · ${L.title}<br>${L.nmls} · ${L.phone}<br>${L.email}</div></div>` : ""}</div>
+    ${L ? `<div class="qlo"><span class="av">${avImg(lo, L)}</span><div><b>${L.name}</b> · ${L.title}<br>${L.nmls} · ${L.phone}<br>${L.email}</div></div>` : ""}</div>
     <div class="qf">Estimate only, not a commitment to lend. Rate, payment and mortgage insurance depend on credit, property and final underwriting. Home Mortgage Solutions, LLC · NMLS 168687 · 31 Mouse Creek Road NW, Cleveland, TN 37312 · Equal Housing Opportunity.</div>`;
 }
 function showCard() { quote(); $("quoteImg").hidden = true; $("quote").hidden = false; $("qNote").textContent = "Share picture makes an image of this card to text or email."; }
