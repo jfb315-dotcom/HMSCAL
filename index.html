@@ -7,8 +7,8 @@
 <link rel="icon" href="favicon.png?v=3">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#345A6B" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#24404C" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#2E4651" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F323B" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap">
@@ -18,34 +18,34 @@
   --bg: #F5F5F5;
   --surface: #ffffff;
   --sunken: #F1F4F5;
-  --ink: #24404C;
+  --ink: #1F323B;
   --muted: #546E7A;
   --line: #D5DEE2;
-  --accent: #345A6B;
+  --accent: #2E4651;
   --accent-ink: #ffffff;
   --accent-soft: #F4F1D2;
   --good: #1d7a55;
-  --c-pi: #345A6B;
+  --c-pi: #2E4651;
   --c-mi: #23a39a;
   --c-tax: #B8AE3A;
   --c-ins: #d4594a;
   --c-hoa: #8a5cc7;
   /* Loan payment gets a soft tint so the bar reads as "your loan, plus these costs" instead of one heavy block. */
   --c-pi-soft: color-mix(in srgb, var(--c-pi) 30%, var(--surface));
-  --shadow: 0 1px 2px rgba(36,64,76,.06), 0 8px 24px rgba(36,64,76,.08);
+  --shadow: 0 1px 2px rgba(31,50,59,.06), 0 8px 24px rgba(31,50,59,.08);
   --f-display: "Poppins", "Segoe UI", system-ui, sans-serif;
   --f-body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
   --r: 14px;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #1B2F38; --surface: #24404C; --sunken: #203943; --ink: #F1F4F5; --muted: #AFC0C8; --line: #3D5A67;
-  --accent: #E0DA82; --accent-ink: #24404C; --accent-soft: #3A5560; --good: #5cc79a;
+  --bg: #1B2F38; --surface: #1F323B; --sunken: #203943; --ink: #F1F4F5; --muted: #AFC0C8; --line: #3D5A67;
+  --accent: #E0DA82; --accent-ink: #1F323B; --accent-soft: #3A5560; --good: #5cc79a;
   --c-pi: #E0DA82; --c-mi: #3cc4b9; --c-tax: #D9A441; --c-ins: #ec7a6b; --c-hoa: #ad86e6;
   --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.3); color-scheme: dark;
 } }
 :root[data-theme="dark"] {
-  --bg: #1B2F38; --surface: #24404C; --sunken: #203943; --ink: #F1F4F5; --muted: #AFC0C8; --line: #3D5A67;
-  --accent: #E0DA82; --accent-ink: #24404C; --accent-soft: #3A5560; --good: #5cc79a;
+  --bg: #1B2F38; --surface: #1F323B; --sunken: #203943; --ink: #F1F4F5; --muted: #AFC0C8; --line: #3D5A67;
+  --accent: #E0DA82; --accent-ink: #1F323B; --accent-soft: #3A5560; --good: #5cc79a;
   --c-pi: #E0DA82; --c-mi: #3cc4b9; --c-tax: #D9A441; --c-ins: #ec7a6b; --c-hoa: #ad86e6;
   --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.3); color-scheme: dark;
 }
@@ -54,7 +54,7 @@
 /* Keep the page clear of the iPhone clock and battery (and the notch or island), including
    as a home screen app; the band behind them hides content scrolling underneath. */
 body { padding-top: env(safe-area-inset-top, 0px); }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: #345A6B; z-index: 30; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: #2E4651; z-index: 30; }
 img { max-width: 100%; }
 body { margin: 0; }
 body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.45; }
@@ -65,11 +65,11 @@ button, input, select { font: inherit; color: inherit; }
 
 .long { display: inline; }
 .unused-mock-strip { background: var(--accent-soft); color: var(--muted); font-size: 12px; text-align: center; padding-block: 6px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-header.top { display: flex; align-items: center; gap: 14px; padding-block: 12px; flex-wrap: wrap; background: #345A6B; box-shadow: 0 0 0 100vmax #345A6B; clip-path: inset(0 -100vmax); margin-bottom: 18px; color: #fff; }
+header.top { display: flex; align-items: center; gap: 14px; padding-block: 12px; flex-wrap: wrap; background: #2E4651; box-shadow: 0 0 0 100vmax #2E4651; clip-path: inset(0 -100vmax); margin-bottom: 18px; color: #fff; }
 header.top .brand span { color: #E0DA82; }
 header.top .icon-btn { border-color: rgba(255,255,255,.55) !important; background: rgba(255,255,255,.08); }
 header.top .icon-btn svg { stroke: #fff !important; }
-header.top .lo-chip { border-color: #E0DA82 !important; color: #24404C; background: #fff; }
+header.top .lo-chip { border-color: #E0DA82 !important; color: #1F323B; background: #fff; }
 .logo { height: 52px; width: auto; }
 .back-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.6); background: rgba(255,255,255,.08); color: #fff; font-weight: 700; font-size: 14px; text-decoration: none; white-space: nowrap; }
 .back-btn:hover { background: rgba(255,255,255,.2); border-color: #fff; }
@@ -95,7 +95,7 @@ html[data-look="classic"] body .stepper button { color: var(--ink); }
 html[data-look="classic"] .icon-btn svg { stroke: var(--ink); }
 html[data-look="classic"] .seg { border: 1px solid var(--line); background: var(--sunken); padding: 3px; gap: 3px; }
 html[data-look="classic"] .seg button + button::before { display: none; }
-html[data-look="classic"] .seg button[aria-pressed="true"] { background: var(--surface); color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent), 0 1px 3px rgba(36,64,76,.18); font-weight: 700; }
+html[data-look="classic"] .seg button[aria-pressed="true"] { background: var(--surface); color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent), 0 1px 3px rgba(31,50,59,.18); font-weight: 700; }
 html[data-look="classic"] .btn:not(.primary) { border: 1px solid var(--line); color: var(--ink); }
 
 html[data-look] .sheet .btn:not(.primary) { background: var(--surface); }
@@ -110,7 +110,7 @@ html[data-look] .sheet .btn:not(.primary) { background: var(--surface); }
 
 .seg { display: inline-flex; background: var(--sunken); border: 1px solid var(--line); border-radius: 12px; padding: 3px; gap: 3px; width: 100%; }
 .seg button { flex: 1; border: 0; background: transparent; border-radius: 9px; padding: 9px 8px; font-weight: 600; font-size: 14px; color: var(--muted); cursor: pointer; min-height: 40px; }
-.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(36,64,76,.15); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(31,50,59,.15); }
 .seg.small button { padding: 6px; min-height: 36px; font-size: 13px; }
 /* Every switch (mode, loan type, term, compare) shares one look: blue outline, dividers, filled selection. */
 .seg { padding: 4px; gap: 0; background: var(--surface); border: 1.5px solid var(--accent); }
@@ -232,7 +232,7 @@ details.costs .inner { padding: 0 18px 18px; display: flex; flex-direction: colu
 @media (max-width: 899px) {
   .grid { grid-template-columns: minmax(0, 1fr); }
   .results { position: static; }
-  .paybar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; align-items: center; gap: 12px; background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(36,64,76,.12); padding-top: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .paybar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; align-items: center; gap: 12px; background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(31,50,59,.12); padding-top: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
   .paybar .v { font-family: var(--f-display); font-size: 26px; font-weight: 700; line-height: 1; }
   .paybar .s { font-size: 12px; color: var(--muted); }
   .paybar .btn { margin-left: auto; min-height: 42px; }
@@ -249,20 +249,20 @@ details.costs .inner { padding: 0 18px 18px; display: flex; flex-direction: colu
 .overlay { position: fixed; inset: 0; background: rgba(6,14,24,.94); z-index: 40; display: grid; justify-items: center; align-items: start; padding: calc(env(safe-area-inset-top, 0px) + 64px) 16px calc(env(safe-area-inset-bottom, 0px) + 24px); overflow-y: auto; }
 #quoteImg { width: 100%; border-radius: 18px; box-shadow: 0 20px 60px rgba(0,0,0,.35); -webkit-touch-callout: default; }
 .sheet { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 12px; }
-.quote { background: #ffffff; color: #24404C; border-radius: 18px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
-.quote .qh { background: #345A6B; color: #fff; padding: 16px 18px; display: flex; align-items: center; gap: 12px; }
+.quote { background: #ffffff; color: #1F323B; border-radius: 18px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.quote .qh { background: #2E4651; color: #fff; padding: 16px 18px; display: flex; align-items: center; gap: 12px; }
 .quote .qh img { height: 38px; border-radius: 4px; }
 .quote .qh div { font-size: 12px; opacity: .85; margin-left: auto; text-align: right; }
 .quote .qb { padding: 18px; }
 .quote .addr { font-weight: 700; font-size: 16px; }
 .quote .qk { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #546E7A; margin-top: 10px; }
-.quote .qv { font-family: var(--f-display); font-size: 40px; font-weight: 700; color: #345A6B; }
+.quote .qv { font-family: var(--f-display); font-size: 40px; font-weight: 700; color: #2E4651; }
 .quote .qv small { font-size: 15px; color: #546E7A; font-family: var(--f-body); }
 .quote .ql { display: flex; justify-content: space-between; padding: 6px 0; border-top: 1px solid #E2E8EA; font-size: 14px; }
 /* The picture maker (html2canvas) ignores same-width digits, which shifted short amounts left in the saved image. */
 .quote, .quote * { font-variant-numeric: normal; }
 .quote .qlo { display: flex; gap: 10px; align-items: center; background: #F4F1D2; border-radius: 12px; padding: 10px 12px; margin-top: 12px; font-size: 13px; }
-.quote .qlo .av { width: 44px; height: 44px; overflow: hidden; border-radius: 50%; background: #345A6B; color: #E0DA82; display: grid; place-items: center; font-weight: 700; flex: none; }
+.quote .qlo .av { width: 44px; height: 44px; overflow: hidden; border-radius: 50%; background: #2E4651; color: #E0DA82; display: grid; place-items: center; font-weight: 700; flex: none; }
 .quote .qf { font-size: 10.5px; color: #546E7A; padding: 10px 18px 14px; line-height: 1.4; border-top: 1px solid #E2E8EA; }
 .sheet .bar { display: flex; gap: 10px; }
 .sheet .bar .btn { flex: 1; }
@@ -421,7 +421,7 @@ details.costs .inner { padding: 0 18px 18px; display: flex; flex-direction: colu
 
 <div class="overlay" id="overlay" hidden>
   <div class="sheet">
-    <div class="field"><label for="addr" style="color:#e8eef6">Property or listing (optional, shows at the top of the card)</label><div class="box" style="background:#fff;color:#24404C"><input id="addr" placeholder="123 Oak St, Cleveland" style="font-size:16px"></div></div>
+    <div class="field"><label for="addr" style="color:#e8eef6">Property or listing (optional, shows at the top of the card)</label><div class="box" style="background:#fff;color:#1F323B"><input id="addr" placeholder="123 Oak St, Cleveland" style="font-size:16px"></div></div>
     <div class="quote" id="quote"></div>
     <img id="quoteImg" alt="Payment estimate picture" hidden>
     <div class="bar"><button class="btn primary" id="qImg" style="grid-column:auto">Share picture</button></div>
