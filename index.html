@@ -23,7 +23,7 @@
   --line: #D5DEE2;
   --accent: #345A6B;
   --accent-ink: #ffffff;
-  --accent-soft: #F4F1D2;
+  --accent-soft: #F6F0E5;
   --good: #1d7a55;
   --c-pi: #345A6B;
   --c-mi: #23a39a;
@@ -39,14 +39,14 @@
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #1B2F38; --surface: #24404C; --sunken: #203943; --ink: #F1F4F5; --muted: #AFC0C8; --line: #3D5A67;
-  --accent: #E0DA82; --accent-ink: #24404C; --accent-soft: #3A5560; --good: #5cc79a;
-  --c-pi: #E0DA82; --c-mi: #3cc4b9; --c-tax: #D9A441; --c-ins: #ec7a6b; --c-hoa: #ad86e6;
+  --accent: #E9DCC6; --accent-ink: #24404C; --accent-soft: #3A5560; --good: #5cc79a;
+  --c-pi: #E9DCC6; --c-mi: #3cc4b9; --c-tax: #D9A441; --c-ins: #ec7a6b; --c-hoa: #ad86e6;
   --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.3); color-scheme: dark;
 } }
 :root[data-theme="dark"] {
   --bg: #1B2F38; --surface: #24404C; --sunken: #203943; --ink: #F1F4F5; --muted: #AFC0C8; --line: #3D5A67;
-  --accent: #E0DA82; --accent-ink: #24404C; --accent-soft: #3A5560; --good: #5cc79a;
-  --c-pi: #E0DA82; --c-mi: #3cc4b9; --c-tax: #D9A441; --c-ins: #ec7a6b; --c-hoa: #ad86e6;
+  --accent: #E9DCC6; --accent-ink: #24404C; --accent-soft: #3A5560; --good: #5cc79a;
+  --c-pi: #E9DCC6; --c-mi: #3cc4b9; --c-tax: #D9A441; --c-ins: #ec7a6b; --c-hoa: #ad86e6;
   --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.3); color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -66,10 +66,10 @@ button, input, select { font: inherit; color: inherit; }
 .long { display: inline; }
 .unused-mock-strip { background: var(--accent-soft); color: var(--muted); font-size: 12px; text-align: center; padding-block: 6px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 header.top { display: flex; align-items: center; gap: 14px; padding-block: 12px; flex-wrap: wrap; background: #345A6B; box-shadow: 0 0 0 100vmax #345A6B; clip-path: inset(0 -100vmax); margin-bottom: 18px; color: #fff; }
-header.top .brand span { color: #E0DA82; }
+header.top .brand span { color: #E9DCC6; }
 header.top .icon-btn { border-color: rgba(255,255,255,.55) !important; background: rgba(255,255,255,.08); }
 header.top .icon-btn svg { stroke: #fff !important; }
-header.top .lo-chip { border-color: #E0DA82 !important; color: #24404C; background: #fff; }
+header.top .lo-chip { border-color: #E9DCC6 !important; color: #24404C; background: #fff; }
 .logo { height: 52px; width: auto; }
 .back-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.6); background: rgba(255,255,255,.08); color: #fff; font-weight: 700; font-size: 14px; text-decoration: none; white-space: nowrap; }
 .back-btn:hover { background: rgba(255,255,255,.2); border-color: #fff; }
@@ -205,8 +205,9 @@ details.costs .inner { padding: 0 18px 18px; display: flex; flex-direction: colu
 .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .btn { border-radius: 12px; min-height: 46px; padding: 10px 14px; font-weight: 700; cursor: pointer; border: 1px solid var(--line); background: var(--surface); }
 .btn.primary { grid-column: 1 / -1; background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.primary.apply-today { background: #F5C08F; color: #24404C; border-color: #F5C08F; }
 .contact { display: flex; align-items: center; gap: 12px; }
-.contact .av { width: 64px; height: 64px; box-shadow: 0 0 0 3px #E0DA82; overflow: hidden; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 700; flex: none; }
+.contact .av { width: 64px; height: 64px; box-shadow: 0 0 0 3px #E9DCC6; overflow: hidden; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 700; flex: none; }
 .contact .who { min-width: 0; }
 .contact .who b { display: block; }
 .contact .who span { color: var(--muted); font-size: 13px; user-select: all; }
@@ -262,7 +263,7 @@ details.costs .inner { padding: 0 18px 18px; display: flex; flex-direction: colu
 /* The picture maker (html2canvas) ignores same-width digits, which shifted short amounts left in the saved image. */
 .quote, .quote * { font-variant-numeric: normal; }
 .quote .qlo { display: flex; gap: 10px; align-items: center; background: #F4F1D2; border-radius: 12px; padding: 10px 12px; margin-top: 12px; font-size: 13px; }
-.quote .qlo .av { width: 44px; height: 44px; overflow: hidden; border-radius: 50%; background: #345A6B; color: #E0DA82; display: grid; place-items: center; font-weight: 700; flex: none; }
+.quote .qlo .av { width: 44px; height: 44px; overflow: hidden; border-radius: 50%; background: #345A6B; color: #E9DCC6; display: grid; place-items: center; font-weight: 700; flex: none; }
 .quote .qf { font-size: 10.5px; color: #546E7A; padding: 10px 18px 14px; line-height: 1.4; border-top: 1px solid #E2E8EA; }
 .sheet .bar { display: flex; gap: 10px; }
 .sheet .bar .btn { flex: 1; }
@@ -409,7 +410,7 @@ details.costs .inner { padding: 0 18px 18px; display: flex; flex-direction: colu
         <div class="cbtns"><button class="btn primary" id="cText">Text</button><a class="btn" id="cCall" href="#">Call</a></div>
         <a class="btn primary apply-today" id="cApply" href="https://john.hmsloan.com/">Apply today <span aria-hidden="true">&rarr;</span></a>
       </div>
-      <p class="disc" style="text-align:center;margin:0">Home Mortgage Solutions, LLC · NMLS 168687<br>31 Mouse Creek Road NW, Cleveland, TN 37312</p>
+      <p class="disc" style="text-align:center;margin:0">Home Mortgage Solutions, LLC · NMLS 168687<br>31 Mouse Creek Road NW, Cleveland, TN 37312<br>Equal Housing Opportunity</p>
     </aside>
   </div>
 </div>
